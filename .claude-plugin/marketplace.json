@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wan-huiyan-downshift",
+  "description": "Authoring checklist for deliberate model downshifting — a strong model writes a next-session prompt a cheaper model can execute.",
+  "owner": { "name": "Huiyan" },
+  "plugins": [{
+    "name": "downshift",
+    "source": "./plugins/downshift",
+    "description": "Author a next-session kickoff prompt with the strongest model so a cheaper model can execute the whole session, escalating to the strong tier only at pre-named forks.",
+    "version": "1.3.0"
+  }]
+}

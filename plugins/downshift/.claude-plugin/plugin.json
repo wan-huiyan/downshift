@@ -1,0 +1,9 @@
+{
+  "name": "downshift",
+  "description": "Author a next-session kickoff prompt with the strongest model so a cheaper model can execute the whole session, escalating to the strong tier only at pre-named forks. The authoring checklist for a deliberate model downshift.",
+  "version": "1.3.0",
+  "author": { "name": "Huiyan" },
+  "repository": "https://github.com/wan-huiyan/downshift",
+  "license": "MIT",
+  "keywords": ["claude-code", "claude-code-skill", "model-routing", "llm-cascade", "session-handoff", "cost-optimization"]
+}
