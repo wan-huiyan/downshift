@@ -1,5 +1,18 @@
 # downshift
 
+> **Retired: use [session-handoff](https://github.com/wan-huiyan/session-handoff) instead.**
+> Its [cheaper-model page](https://github.com/wan-huiyan/session-handoff/blob/main/plugins/session-handoff/references/cheaper-model.md)
+> keeps the part that did the work here: write an expected range beside each step,
+> stop when a result falls outside it, and escalate anything the prompt does not
+> cover. Install it with:
+>
+> ```
+> /plugin marketplace add wan-huiyan/session-handoff
+> /plugin install session-handoff@wan-huiyan-session-handoff
+> ```
+>
+> No further updates will land in this repo. The text below is kept for reference.
+
 **An authoring checklist for deliberate model downshifting: a strong model writes a next-session prompt so a cheaper model can execute the whole session, escalating to the strong tier only at a few pre-named forks.**
 
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/downshift)](https://github.com/wan-huiyan/downshift/releases)
@@ -38,9 +51,10 @@ Claude: [wrapping a session whose follow-on work is well-understood]
 /plugin install downshift@wan-huiyan-downshift
 ```
 
-**Claude Code (git clone — always works):**
+**Claude Code (git clone):**
 ```bash
-git clone https://github.com/wan-huiyan/downshift.git ~/.claude/skills/downshift
+git clone --depth 1 https://github.com/wan-huiyan/downshift.git /tmp/downshift
+mkdir -p ~/.claude/skills && cp -R /tmp/downshift/plugins/downshift/skills/downshift ~/.claude/skills/downshift
 ```
 
 ## What you get
@@ -95,7 +109,7 @@ The differentiation from cascades survives: cascades escalate on a **runtime con
 ## Related skills
 
 - [`upskill`](https://huggingface.co/blog/upskill) (HuggingFace) — the closest neighbour: a strong teacher model encodes a *durable, reusable* skill for cheaper models. Use `upskill` for reusable knowledge; use `downshift` for *one specific session's* remaining work. (No escalation concept in `upskill`.)
-- [`session-handoff`](https://github.com/wan-huiyan/session-handoff) — end-of-session handoff and next-session prompt authoring, without the model-tier dimension.
+- [`session-handoff`](https://github.com/wan-huiyan/session-handoff) — end-of-session handoff and next-session prompt authoring. It replaces this repo and has a short page for handing work to a cheaper model.
 
 ## Version history
 
